@@ -14,12 +14,12 @@ reference extension for [flox](https://github.com/flox/flox).
 
 | ID  | Title                                    | Version | Status |
 |-----|------------------------------------------|---------|--------|
-| P01 | Initial macOS release                    | v0.1.0  | `[-]`  |
+| P01 | Initial macOS release                    | v0.1.0  | `[x]`  |
 | P02 | Cross-platform compilation (linux)       | v0.2.0  | `[ ]`  |
 
 ---
 
-## [-] Project P01: Initial macOS release (v0.1.0)
+## [x] Project P01: Initial macOS release (v0.1.0)
 
 **Goal**: Publish a minimal Rust binary extension with macOS
 release assets for both architectures so `flox extension install
@@ -36,8 +36,10 @@ Intel Macs.
 ### Tests & Tasks
 
 - [x] [P01-T01] Rust crate scaffolding (`Cargo.toml`, `src/main.rs`)
-      printing `Hello from $FLOX_EXTENSION_NAME v$FLOX_EXTENSION_VERSION`
-      and echoing positional args.
+      printing `Hello from $FLOX_EXTENSION_NAME $FLOX_EXTENSION_VERSION`
+      and echoing positional args. (`FLOX_EXTENSION_VERSION`
+      already carries the `v` prefix from the tag; no literal `v`
+      is added in the format string.)
 - [x] [P01-T02] `flox-extension.toml` with `asset =
       "flox-hello-binary-{os}-{arch}.tar.gz"`. Template expands to
       `macos-aarch64` / `macos-x86_64` via `std::env::consts`, which
@@ -49,15 +51,19 @@ Intel Macs.
 - [x] [P01-T05] `.github/workflows/ci.yml`: `cargo fmt --check`,
       `cargo clippy -- -D warnings`, `cargo test`, and a Python
       `tomllib` parse sanity check on `flox-extension.toml`.
-- [x] [P01-T06] `.github/workflows/release.yml`: on `v*` tag push,
-      build `x86_64-apple-darwin` on `macos-13` and
-      `aarch64-apple-darwin` on `macos-14`, archive each as
-      `flox-hello-binary-macos-{arch}.tar.gz`, upload to a GitHub
-      release.
-- [ ] [P01-T07] Publish the public GitHub repo and push `main`.
-- [ ] [P01-T08] Tag and push `v0.1.0`; verify all two macOS assets
+- [x] [P01-T06] `.github/workflows/release.yml`: on a
+      `v[0-9]+.[0-9]+.[0-9]+` tag push, build both
+      `x86_64-apple-darwin` and `aarch64-apple-darwin` on
+      `macos-latest` (arm64) via `rustup target add`, archive each
+      as `flox-hello-binary-macos-{arch}.tar.gz`, upload to a
+      GitHub release. Cross-compiling both arches from a single
+      arm64 runner sidesteps `macos-13` runner retirement and
+      halves macOS-runner cost versus the original
+      macos-13 + macos-14 matrix.
+- [x] [P01-T07] Publish the public GitHub repo and push `main`.
+- [x] [P01-T08] Tag and push `v0.1.0`; verify both macOS assets
       attach to the release.
-- [ ] [P01-T09] Apply the `flox-extension` repo topic so
+- [x] [P01-T09] Apply the `flox-extension` repo topic so
       `flox extension search` surfaces it.
 
 ### Deliverable
@@ -71,7 +77,6 @@ Installed flox-hello-binary v0.1.0 (binary)
 $ flox hello-binary world
 Hello from hello-binary v0.1.0
 args: world
-
 ```
 
 ### Exit Criterion
@@ -132,12 +137,23 @@ Linux aarch64, macOS x86_64, and macOS aarch64.
 
 - **Versioning.** Tags are `vMAJOR.MINOR.PATCH`. Any asset-naming
   change is a MINOR bump so installed-state records stay
-  coherent.
+  coherent. The release workflow's tag filter is
+  `v[0-9]+.[0-9]+.[0-9]+` so ad-hoc tags like `vnext` or
+  `vendor-sync` do not trigger a release.
 - **Asset naming.** Assets MUST match
   `flox-hello-binary-{os}-{arch}.tar.gz` where `{os}` /
   `{arch}` come from `std::env::consts::{OS,ARCH}` on the host
   that runs `flox extension install`. Changing the template
   requires bumping `flox-extension.toml` and a new release tag.
+- **Runner images.** The release workflow cross-compiles both
+  macOS targets from `macos-latest` (arm64 Apple Silicon). If
+  `macos-latest` ever advances past a Xcode / SDK cut that stops
+  accepting `x86_64-apple-darwin` as a cross-target, pin to
+  `macos-14` and verify the SDK still supports both arches
+  before bumping.
 - **Release integrity.** SHA-256 is recorded in flox's state file
   today; v3 of flox will enforce it. Keep release artifacts
-  immutable — never overwrite an existing tag's assets.
+  immutable — never overwrite an existing tag's assets. (The
+  initial `v0.1.0` tag was rewritten once during first-release
+  bring-up to fix the runner matrix; no release was attached at
+  the time.)

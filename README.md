@@ -16,7 +16,6 @@ Expected output:
 ```text
 Hello from hello-binary v0.1.0
 args: world
-
 ```
 
 ## Upgrade / remove
