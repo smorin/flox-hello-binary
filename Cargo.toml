@@ -1,0 +1,15 @@
+[package]
+name = "flox-hello-binary"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Canonical binary-kind reference extension for flox"
+repository = "https://github.com/smorin/flox-hello-binary"
+
+[[bin]]
+name = "flox-hello-binary"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+strip = true

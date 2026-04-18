@@ -1,0 +1,9 @@
+schema = "1"
+
+[extension]
+name = "hello-binary"
+description = "Canonical binary-kind reference extension for flox"
+
+[extension.binary]
+source = "github-release"
+asset = "flox-hello-binary-{os}-{arch}.tar.gz"
