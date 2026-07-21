@@ -7,7 +7,7 @@ precompiled binaries shipped as GitHub release assets.
 ## Install
 
 ```sh
-flox extension install smorin/flox-hello-binary
+flox extension install flox/flox-hello-binary
 flox hello-binary world
 ```
 
@@ -53,7 +53,7 @@ See the flox author guide for the full resolver priority order.
 ## Links
 
 - [flox author guide](https://github.com/flox/flox/blob/main/docs/extensions/author-guide.md) — binary-kind section
-- [flox-hello-script](https://github.com/smorin/flox-hello-script) —
+- [flox-hello-script](https://github.com/flox/flox-hello-script) —
   script-kind sibling reference extension
 
 ## License

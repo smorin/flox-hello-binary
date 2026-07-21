@@ -23,7 +23,7 @@ reference extension for [flox](https://github.com/flox/flox).
 
 **Goal**: Publish a minimal Rust binary extension with macOS
 release assets for both architectures so `flox extension install
-smorin/flox-hello-binary` works end-to-end on Apple Silicon and
+flox/flox-hello-binary` works end-to-end on Apple Silicon and
 Intel Macs.
 
 **Out of Scope**
@@ -69,7 +69,7 @@ Intel Macs.
 ### Deliverable
 
 ```sh
-$ flox extension install smorin/flox-hello-binary
+$ flox extension install flox/flox-hello-binary
 Resolved hello-binary v0.1.0
 Downloading flox-hello-binary-macos-aarch64.tar.gz
 Installed flox-hello-binary v0.1.0 (binary)
@@ -81,10 +81,10 @@ args: world
 
 ### Exit Criterion
 
-Repo is public at `github.com/smorin/flox-hello-binary`, tagged
+Repo is public at `github.com/flox/flox-hello-binary`, tagged
 `v0.1.0` with both macOS assets attached, carries the
 `flox-extension` topic, and installs cleanly via `flox extension
-install smorin/flox-hello-binary` on both Apple Silicon and Intel
+install flox/flox-hello-binary` on both Apple Silicon and Intel
 Macs.
 
 ---
@@ -128,7 +128,7 @@ too.
 ### Exit Criterion
 
 `v0.2.0` release carries four platform assets; `flox extension
-install smorin/flox-hello-binary` succeeds on Linux x86_64,
+install flox/flox-hello-binary` succeeds on Linux x86_64,
 Linux aarch64, macOS x86_64, and macOS aarch64.
 
 ---
