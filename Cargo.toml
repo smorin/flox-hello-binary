@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 description = "Canonical binary-kind reference extension for flox"
-repository = "https://github.com/smorin/flox-hello-binary"
+repository = "https://github.com/flox/flox-hello-binary"
 
 [[bin]]
 name = "flox-hello-binary"
